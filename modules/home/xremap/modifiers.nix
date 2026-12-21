@@ -53,7 +53,7 @@ in
         {
           name = "${submodule}/swap";
           mode = "enabled";
-          remap = warnIf pkgs.stdenv.isDarwin warning {
+          remap = warnIf pkgs.stdenv.hostPlatform.isDarwin warning {
             ALT_L = mkModRebind "CONTROL_L";
             ALT_R = mkModRebind "CONTROL_R";
             SUPER_L = mkModRebind "ALT_L";

@@ -13,8 +13,10 @@ in
 {
   config.programs.${program}.settings.mainBar = mkIf cfg.enable {
     clock = {
-      format-alt = "{:%Y-%m-%d}";
+      interval = 60;
+      format = "{:%H:%M}";
       tooltip-format = "<tt>{calendar}</tt>";
+      calendar.format.today = "<b>{}</b>";
     };
   };
 }

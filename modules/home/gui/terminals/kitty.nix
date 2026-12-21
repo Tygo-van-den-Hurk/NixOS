@@ -38,7 +38,7 @@ in
       mode = mkDefault "no-rc";
     };
 
-    keybindings = mkIf (!pkgs.stdenv.isDarwin) {
+    keybindings = mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
       "ctrl+c" = mkDefault "copy_or_interrupt";
       "super+c" = mkDefault "signal_child SIGINT";
       "ctrl+v" = mkDefault "paste_from_clipboard";

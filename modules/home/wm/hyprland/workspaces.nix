@@ -24,6 +24,15 @@ in
               monitor = "${toString instance.display}";
               persistent = true;
               default = instance.primary or false;
+              no_border = true;
+              gaps_in = 2;
+              gaps_out = {
+                # these are magic values from my framework.
+                top = 4;
+                left = 4;
+                right = 7;
+                bottom = 6;
+              };
             }
           ];
         };

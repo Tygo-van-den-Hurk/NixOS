@@ -26,13 +26,10 @@ in
   fileSystems."/nix".neededForBoot = true;
   fileSystems."/persist".neededForBoot = true;
 
-  boot.initrd = {
-    # you might have to remove this before enrolling?
-    systemd.enable = true;
-    luks.devices."encrypted".crypttabExtraOpts = [
-      "tpm2-device=auto"
-    ];
-  };
+  # you might have to remove this before enrolling?
+  boot.initrd.luks.devices."encrypted".crypttabExtraOpts = [
+    "tpm2-device=auto"
+  ];
 
   disko.devices.disk.main = {
     type = "disk";

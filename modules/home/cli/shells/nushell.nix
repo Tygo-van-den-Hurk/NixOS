@@ -22,6 +22,7 @@ in
 
   config.programs.${program} = mkIf cfg.enable {
     enable = mkDefault true;
+    loadSessionVariables = mkDefault true;
     settings = {
       history.format = mkDefault "sqlite";
       show_banner = mkDefault false;

@@ -43,7 +43,7 @@ in
   };
 
   config.programs.zsh = mkIf cfg.enable {
-    initExtra = ''
+    initContent = ''
       zathura() {
         nohup ${getExe config.programs.zathura.package} "$@" &> /dev/null &
       }
