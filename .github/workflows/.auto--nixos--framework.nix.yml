@@ -2,25 +2,25 @@
 
 jobs:
   build:
-    name: Validating NixOS configuration for 'thinkpad'
+    name: Validating NixOS configuration for 'framework'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4.3.0
       - name: Install Nix using cachix
         uses: cachix/install-nix-action@v31.7.0
-      - name: Validating NixOS configuration for 'thinkpad' using fake secrets
+      - name: Validating NixOS configuration for 'framework' using fake secrets
         run: |
-          nix build '.#checks.x86_64-linux.thinkpad' --print-build-logs \
+          nix build '.#checks.x86_64-linux.framework' --print-build-logs \
             --override-input tygo-van-den-hurk-secrets "path:$(pwd)/secrets"
     timeout-minutes: 20
-name: Validating NixOS configuration for 'thinkpad'
+name: Validating NixOS configuration for 'framework'
 "on":
   push:
     branches:
       - main
     paths:
-      - hosts/thinkpad/**
+      - hosts/framework/**
       - modules/**
       - lib/**
       - flake.*
