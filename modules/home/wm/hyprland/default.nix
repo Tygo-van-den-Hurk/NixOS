@@ -23,45 +23,37 @@ in
   config.wayland.windowManager.${program} = mkIf cfg.enable {
     configType = mkDefault "lua";
     enable = mkDefault true;
+    
+    settings.on = singleton {
+      _args = with pkgs; [
+        "hyprland.start"
+        (generators.mkLuaInline /* Lua */ ''
+          function()
+            hl.dsp.exec_cmd("${getExe (
+              writeShellScriptBin "dex-xdg-autostart-hyprland" ''
+                exec > >(systemd-cat -t dex-xdg-autostart-hyprland) 2>&1
+                exec ${getExe dex} --autostart --verbose "$@"
+              ''
+            )}")
+          end
+        '')
+      ];
+    };
 
-    settings.on = [
-      {
-        _args = with pkgs; [
-          "hyprland.start"
-          (generators.mkLuaInline /* Lua */ ''
-            function()
-              hl.dsp.exec_cmd("${getExe (
-                writeShellScriptBin "dex-xdg-autostart-hyprland" ''
-                  exec > >(systemd-cat -t dex-xdg-autostart-hyprland) 2>&1
-                  exec ${getExe dex} --autostart --verbose "$@"
-                ''
-              )}")
-            end
-          '')
-        ];
-      }
-    ];
+    settings.env = singleton {
+      _args = [
+        "XCURSOR_SIZE"
+        "24"
+      ];
+    };
 
-    settings.env = [
-      {
-        _args = [
-          "XCURSOR_SIZE"
-          "24"
-        ];
-      }
-    ];
-
-    settings.gesture = [
-      {
-        _args = [
-          {
-            fingers = 4;
-            direction = "horizontal";
-            action = "workspace";
-          }
-        ];
-      }
-    ];
+    settings.gesture = singleton {
+      _args = singleton {
+        fingers = 4;
+        direction = "horizontal";
+        action = "workspace";
+      };
+    };
 
     settings.bind = [
       {
@@ -80,6 +72,7 @@ in
       }
     ];
 
+    settings.config.animations.enabled = false;
     settings.config.misc.disable_xdg_env_checks = mkDefault true;
 
     settings.config.input = {

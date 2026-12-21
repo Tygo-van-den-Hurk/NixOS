@@ -24,7 +24,7 @@ in
   config.home = mkIf cfg.enable {
     packages = with pkgs; [
       (
-        if pkgs.stdenv.isLinux then whatsie else whatsapp-for-mac # might have moved?
+        if pkgs.stdenv.hostPlatform.isLinux then whatsie else whatsapp-for-mac # might have moved?
       )
     ];
   };

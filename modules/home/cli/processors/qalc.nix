@@ -33,7 +33,7 @@ in
   };
 
   config.programs.zsh = mkIf cfg.enable {
-    initExtra = ''
+    initContent = ''
       ${program}_function() {
         ${pkgs.libqalculate}/bin/${program} "$@"
         local status="$?"
