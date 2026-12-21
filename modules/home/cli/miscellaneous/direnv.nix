@@ -29,7 +29,7 @@ in
     enableZshIntegration = mkDefault true;
     nix-direnv.enable = mkDefault true;
     silent = mkDefault true;
-    
+
     config.global = {
       bash_path = mkDefault (getExe pkgs.bash);
       disable_stdin = mkDefault true;

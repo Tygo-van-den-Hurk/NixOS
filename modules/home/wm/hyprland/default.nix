@@ -23,7 +23,7 @@ in
   config.wayland.windowManager.${program} = mkIf cfg.enable {
     configType = mkDefault "lua";
     enable = mkDefault true;
-    
+
     settings.on = singleton {
       _args = with pkgs; [
         "hyprland.start"
