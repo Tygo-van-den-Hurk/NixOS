@@ -25,14 +25,8 @@ in
               persistent = true;
               default = instance.primary or false;
               no_border = true;
+              gaps_out = 4;
               gaps_in = 2;
-              gaps_out = {
-                # these are magic values from my framework.
-                top = 4;
-                left = 4;
-                right = 7;
-                bottom = 6;
-              };
             }
           ];
         };
